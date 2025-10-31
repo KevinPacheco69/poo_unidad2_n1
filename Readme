@@ -1,0 +1,45 @@
+# Proyecto: Ampliación de Contenidos Audiovisuales 🎬
+
+ Objetivo del Proyecto
+Este proyecto amplía el código base de la Unidad 2 del curso de **Programación Orientada a Objetos (POO)**.  
+El objetivo es aplicar los principios de **herencia, asociación, agregación y composición** en un sistema de gestión de contenidos audiovisuales.
+
+## 🏗️ Clases Implementadas
+
+### Clases Base
+- **ContenidoAudiovisual (abstracta)**  
+  Clase padre que contiene atributos comunes (`titulo`, `duracion`, `genero`, `id`).
+
+### Subclases
+- **Pelicula** → incluye una lista de `Actor`.  
+- **SerieDeTV** → contiene una lista de `Season` (temporadas).  
+- **Documental** → tiene una lista de `Investigador`.  
+- **VideoYouTube** → nueva subclase con atributos `vistas` y `creador`.  
+- **Cortometraje** → nueva subclase con atributo `festival`.
+
+### Clases Asociadas
+- **Actor** (asociada a Pelicula)  
+- **Season** (composición con SerieDeTV)  
+- **Investigador** (asociada a Documental)
+
+## 🧩 Relaciones entre Clases
+- **Herencia:** ContenidoAudiovisual → Pelicula, SerieDeTV, Documental, VideoYouTube, Cortometraje.  
+- **Agregación:** Pelicula ↔ Actor.  
+- **Composición:** SerieDeTV → Season.  
+- **Asociación:** Documental ↔ Investigador.
+
+##  Diagrama de Clases UML
+El siguiente diagrama muestra las relaciones entre las clases del proyecto:
+
+![Diagrama UML](docs/Diagrama_Clases_POO.png)
+
+##  Ejecución del Proyecto
+### Requisitos
+- **Java JDK 21 
+- **Eclipse IDE** con soporte para proyectos Java
+- **Git** instalado en el sistema
+
+### Instrucciones para Ejecutar
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/KevinPacheco69/poo_unidad2_n1.git
