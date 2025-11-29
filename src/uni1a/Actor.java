@@ -1,5 +1,6 @@
 package uni1a;
 
+
 public class Actor {
     private String nombre;
     private String personaje;
@@ -8,6 +9,9 @@ public class Actor {
         this.nombre = nombre;
         this.personaje = personaje;
     }
+
+    public String getNombre() { return nombre; }
+    public String getPersonaje() { return personaje; }
 
     public void mostrarInfo() {
         System.out.println("Actor: " + nombre + " interpreta a " + personaje);

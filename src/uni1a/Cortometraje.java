@@ -8,6 +8,9 @@ public class Cortometraje extends ContenidoAudiovisual {
         this.festival = festival;
     }
 
+    public String getFestival() { return festival; }
+    public void setFestival(String festival) { this.festival = festival; }
+
     @Override
     public void mostrarDetalles() {
         System.out.println("Detalles del cortometraje:");
@@ -16,5 +19,11 @@ public class Cortometraje extends ContenidoAudiovisual {
         System.out.println("Género: " + getGenero());
         System.out.println("Presentado en el festival: " + festival);
         System.out.println();
+    }
+
+    @Override
+    public String toCSV() {
+        // Cortometraje;titulo;duracion;genero;festival
+        return String.join(";", "Cortometraje", getTitulo(), String.valueOf(getDuracionEnMinutos()), getGenero(), festival);
     }
 }

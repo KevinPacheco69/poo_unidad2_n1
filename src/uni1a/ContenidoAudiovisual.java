@@ -1,50 +1,41 @@
 package uni1a;
 
-public abstract class ContenidoAudiovisual {
-    private static int contar = 0;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/**
+ * Clase base refactorizada
+ */
+public abstract class ContenidoAudiovisual implements CSVSerializable {
+    private static final AtomicInteger COUNTER = new AtomicInteger(1);
+
+    private final int id;
     private String titulo;
     private int duracionEnMinutos;
     private String genero;
-    private int id;
 
-    public ContenidoAudiovisual(String titulo, int duracionEnMinutos, String genero) {
-        this.id = contar++;
+    protected ContenidoAudiovisual(String titulo, int duracionEnMinutos, String genero) {
+        this.id = COUNTER.getAndIncrement();
         this.titulo = titulo;
         this.duracionEnMinutos = duracionEnMinutos;
         this.genero = genero;
     }
 
-    // Getter y Setter para el campo 'titulo'
-    public String getTitulo() {
-        return titulo;
-    }
+    public int getId() { return id; }
+    public String getTitulo() { return titulo; }
+    public void setTitulo(String titulo) { this.titulo = titulo; }
+    public int getDuracionEnMinutos() { return duracionEnMinutos; }
+    public void setDuracionEnMinutos(int duracionEnMinutos) { this.duracionEnMinutos = duracionEnMinutos; }
+    public String getGenero() { return genero; }
+    public void setGenero(String genero) { this.genero = genero; }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
-
-    // Getter y Setter para el campo 'duracionEnMinutos'
-    public int getDuracionEnMinutos() {
-        return duracionEnMinutos;
-    }
-
-    public void setDuracionEnMinutos(int duracionEnMinutos) {
-        this.duracionEnMinutos = duracionEnMinutos;
-    }
-
-    // Getter y Setter para el campo 'genero'
-    public String getGenero() {
-        return genero;
-    }
-
-    public void setGenero(String genero) {
-        this.genero = genero;
-    }
-
-    // Getter para el campo 'id' (no se proporciona el Setter ya que 'id' se asigna en el constructor y parece ser inmutable)
-    public int getId() {
-        return id;
-    }
-    
     public abstract void mostrarDetalles();
+
+    
+    @Override
+    public abstract String toCSV();
+
+    @Override
+    public String toString() {
+        return String.format("[%d] %s (%d min) - %s", id, titulo, duracionEnMinutos, genero);
+    }
 }

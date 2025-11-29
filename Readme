@@ -1,45 +1,115 @@
-# Proyecto: Ampliación de Contenidos Audiovisuales 🎬
+Proyecto: Ampliación de Contenidos Audiovisuales 
+Objetivo del Proyecto
 
- Objetivo del Proyecto
-Este proyecto amplía el código base de la Unidad 2 del curso de **Programación Orientada a Objetos (POO)**.  
-El objetivo es aplicar los principios de **herencia, asociación, agregación y composición** en un sistema de gestión de contenidos audiovisuales.
+Este proyecto amplía el código base de la Unidad 2 del curso de Programación Orientada a Objetos (POO).
+El objetivo es aplicar los principios de herencia, asociación, agregación, composición, persistencia y pruebas unitarias, implementando un sistema completo de gestión de contenidos audiovisuales.
+lases Implementadas
+ Clases Base
 
-## 🏗️ Clases Implementadas
+ContenidoAudiovisual (abstracta)
+Contiene atributos comunes a todo contenido audiovisual (id, titulo, duracionEnMinutos, genero) y el método abstracto toCSV().
 
-### Clases Base
-- **ContenidoAudiovisual (abstracta)**  
-  Clase padre que contiene atributos comunes (`titulo`, `duracion`, `genero`, `id`).
+ Subclases
 
-### Subclases
-- **Pelicula** → incluye una lista de `Actor`.  
-- **SerieDeTV** → contiene una lista de `Season` (temporadas).  
-- **Documental** → tiene una lista de `Investigador`.  
-- **VideoYouTube** → nueva subclase con atributos `vistas` y `creador`.  
-- **Cortometraje** → nueva subclase con atributo `festival`.
+Pelicula → contiene una lista de Actor.
 
-### Clases Asociadas
-- **Actor** (asociada a Pelicula)  
-- **Season** (composición con SerieDeTV)  
-- **Investigador** (asociada a Documental)
+SerieDeTV → compuesta por objetos Season.
 
-## 🧩 Relaciones entre Clases
-- **Herencia:** ContenidoAudiovisual → Pelicula, SerieDeTV, Documental, VideoYouTube, Cortometraje.  
-- **Agregación:** Pelicula ↔ Actor.  
-- **Composición:** SerieDeTV → Season.  
-- **Asociación:** Documental ↔ Investigador.
+Documental → tiene una lista de Investigador.
 
-##  Diagrama de Clases UML
-El siguiente diagrama muestra las relaciones entre las clases del proyecto:
+VideoYouTube → nueva subclase con atributos vistas y creador.
 
-![Diagrama UML](docs/Diagrama_Clases_POO.png)
+Cortometraje → nueva subclase con atributo festival.
+Relaciones entre Clases
 
-##  Ejecución del Proyecto
-### Requisitos
-- **Java JDK 21 
-- **Eclipse IDE** con soporte para proyectos Java
-- **Git** instalado en el sistema
+Herencia:
+ContenidoAudiovisual → Pelicula, SerieDeTV, Documental, VideoYouTube, Cortometraje.
 
-### Instrucciones para Ejecutar
-1. Clonar el repositorio:
-   ```bash
-   git clone https://github.com/KevinPacheco69/poo_unidad2_n1.git
+Agregación:
+Pelicula → Actor.
+
+Composición:
+SerieDeTV → Season.
+
+Asociación:
+Documental → Investigador.
+ContenidoFactory (Nuevo Módulo)
+
+Clase estática que interpreta líneas CSV y crea los objetos correspondientes.
+Soporta formatos para:
+
+Pelicula
+
+SerieDeTV
+
+Cortometraje
+
+Documental
+
+VideoYouTube
+
+Además, procesa listas internas como:
+
+Actores: nombre:personaje
+
+Investigadores: nombre:especialidad
+
+Temporadas: numero-episodios
+Persistencia con CSV (Nuevo Módulo)
+Interfaz IContenidoRepository
+
+Define métodos de persistencia:
+
+cargarDesdeArchivo(File file)
+
+guardarEnArchivo(File file, List<ContenidoAudiovisual> lista)
+
+Implementación CSVContenidoRepository
+
+Guarda listas completas de contenidos en formato CSV.
+
+Carga archivos CSV usando ContenidoFactory para reconstruir objetos.
+Pruebas Unitarias JUnit 5 (Etapa Final Agregada)
+
+Se implementaron pruebas unitarias para:
+
+ Subclases
+
+PeliculaTest
+
+SerieTVTest
+
+DocumentalTest
+
+CortometrajeTest
+
+VideoYouTubeTest
+
+Clases Asociadas
+
+ActorTest
+
+InvestigadorTest
+
+SeasonTest
+
+ Fábrica y Persistencia
+
+ContenidoFactoryTest
+
+CSVContenidoRepositoryTest
+
+Las pruebas incluyen:
+
+Validación de atributos
+
+Pruebas de toCSV()
+
+Manejo de errores
+
+Carga y guardado real de archivos temporales
+Instrucciones
+
+Clonar el repositorio:
+
+git clone https://github.com/KevinPacheco69/poo_unidad2_n1.git

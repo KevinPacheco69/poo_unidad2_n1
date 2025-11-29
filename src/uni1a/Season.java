@@ -9,9 +9,10 @@ public class Season {
         this.cantidadEpisodios = cantidadEpisodios;
     }
 
+    public int getNumero() { return numero; }
+    public int getCantidadEpisodios() { return cantidadEpisodios; }
+
     public void mostrarInfo() {
         System.out.println("Temporada " + numero + " - Episodios: " + cantidadEpisodios);
     }
 }
-
-
